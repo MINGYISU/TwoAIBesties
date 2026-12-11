@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Two AIs, 1,000 Rounds · © 2026 Mingyi Su · University of Waterloo IST -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Mingyi Su" />
+  <meta name="copyright" content="© 2026 Mingyi Su · University of Waterloo IST" />
+  <title>Two AIs, 1,000 Rounds</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div id="topbar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="title" data-i18n>lefty &amp; righty — 1000 rounds</div>
+        <div id="hud">
+          <div class="hud-item hud-round"><span data-i18n>ROUND</span> <b>0000</b><span class="dim">/1000</span></div>
+          <div class="hud-item hud-tl"><div class="tl"><i></i><b></b></div></div>
+          <div class="hud-item"><span data-i18n>MEMORY</span> <div class="meter memory"><i></i></div></div>
+          <div class="hud-item"><span data-i18n>MAKES SENSE</span> <div class="meter meaning"><i></i></div></div>
+        </div>
+      </div>
+      <div id="slide-layer"></div>
+      <div id="caption"></div>
+      <div id="progress"></div>
+      <div id="status"></div>
+      <div id="notes"></div>
+      <div id="toast"></div>
+    </div>
+  </div>
+
+  <div id="console">
+    <span class="con-grip" data-i18n-title title="Drag to move · double-click to reset position">⠿</span>
+    <div class="con-body">
+      <button data-act="home" data-i18n-title title="Start over from slide 0 (Home)">⌂</button>
+      <button data-act="first" data-i18n-title title="First scene of this slide">«</button>
+      <button data-act="prev" data-i18n-title title="Previous scene (←)">‹</button>
+      <button data-act="next" data-i18n-title title="Next scene (→)">›</button>
+      <button data-act="last" data-i18n-title title="Last scene of this slide">»</button>
+      <button data-act="end" data-i18n-title title="Jump to the end (End)">⏭</button>
+      <span class="con-sep"></span>
+      <button data-act="auto" class="con-auto">▶</button>
+      <span class="con-sep"></span>
+      <span class="con-label" data-i18n>SPEED</span>
+      <button data-pace="slow" data-i18n-title title="Slow talking speed (P cycles)" data-i18n>SLOW</button>
+      <button data-pace="medium" data-i18n-title title="Medium talking speed (P cycles)" data-i18n>MED</button>
+      <button data-pace="fast" data-i18n-title title="Fast talking speed (P cycles)" data-i18n>FAST</button>
+      <span class="con-sep"></span>
+      <button data-act="costumes" class="con-costumes" data-i18n-title title="Costumes (C)">👔</button>
+      <button data-act="music" class="con-music" data-i18n-title title="Music (M)">🎵</button>
+      <button data-act="lang" class="con-lang" data-i18n-title title="Language: English / 简体中文 (L)">中</button>
+      <span class="con-sep"></span>
+      <span class="con-pos" data-i18n-title title="slide · scene"></span>
+    </div>
+    <button class="con-collapse" data-i18n-title title="Collapse console">◂</button>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <!-- 简体中文 dictionaries (English source strings are the keys) -->
+  <script src="js/i18n/zh-core.js"></script>
+  <script src="js/i18n/zh-act1.js"></script>
+  <script src="js/i18n/zh-act2.js"></script>
+  <script src="js/i18n/zh-act3.js"></script>
+  <script src="js/i18n/zh-act4.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/watermark.js"></script>
+  <script src="js/uw.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/interlude.js"></script>
+
+  <!-- Slides (load order = slide order) -->
+  <script src="js/slides/00-title.js"></script>
+  <script src="js/slides/01-hello.js"></script>
+  <script src="js/slides/02-cold-open.js"></script>
+  <script src="js/slides/03-meet-the-cast.js"></script>
+  <script src="js/slides/04-first-date.js"></script>
+  <script src="js/slides/04b-rounds-10-25.js"></script>
+  <script src="js/slides/05-echo-chamber.js"></script>
+  <script src="js/slides/06-drift.js"></script>
+  <script src="js/slides/07-memory-full.js"></script>
+  <script src="js/slides/08-collapse.js"></script>
+  <script src="js/slides/09-human.js"></script>
+  <script src="js/slides/10-next-morning.js"></script>
+  <script src="js/slides/11-why-care.js"></script>
+  <script src="js/slides/12-takeaway.js"></script>
+  <script src="js/slides/13-bloopers.js"></script>
+</body>
+</html>

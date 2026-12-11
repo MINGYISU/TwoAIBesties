@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- Two AIs, 1,000 Rounds · © 2026 Mingyi Su · University of Waterloo IST -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="Mingyi Su" />
+  <title>Mascot Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    html, body { overflow: auto; background: var(--bg); }
+    body { padding: 24px 32px; font-size: 24px; }
+    h1 { font-family: var(--pixel); font-size: 26px; color: var(--clay); margin: 0 0 4px; }
+    p { margin: 0 0 18px; color: var(--ink-dim); }
+    .row { display: flex; gap: 32px; align-items: flex-start; }
+    .pen { position: relative; width: 640px; height: 380px; background: var(--panel); border: 2px solid var(--line); flex: none; }
+    .controls { display: grid; gap: 12px; }
+    .group b { font-family: var(--pixel); font-size: 12px; color: var(--ink-dim); display: block; margin-bottom: 4px; }
+    button {
+      font-family: var(--mono); font-size: 22px; background: var(--panel-2); color: var(--ink);
+      border: 2px solid var(--line); padding: 2px 10px; margin: 0 6px 6px 0; cursor: pointer;
+    }
+    button.on { border-color: var(--clay); color: var(--clay); }
+    .gallery { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .cell { position: relative; width: 170px; height: 130px; background: var(--panel); border: 2px solid var(--line); }
+    .cell span { position: absolute; left: 8px; top: 4px; font-family: var(--pixel); font-size: 11px; color: var(--ink-dim); }
+  </style>
+</head>
+<body>
+  <h1>MASCOT LAB</h1>
+  <p>Click buttons to try poses and costumes. Every eye style and costume is shown at the bottom.</p>
+  <div class="row">
+    <div class="pen" id="pen"></div>
+    <div class="controls" id="controls"></div>
+  </div>
+  <div class="gallery" id="gallery"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/mascot.js"></script>
+  <script>
+    const pen = document.getElementById("pen");
+    const m = new Mascot({ name: "Lefty", tag: "orange", x: 320, y: 330, scale: 18, parent: pen });
+    let bubble = null;
+
+    const groups = {
+      state: ["none", ...Mascot.STATES],
+      eyes: Mascot.EYES,
+      costume: Mascot.COSTUMES,
+      armR: ["rest", "up", "wave"],
+      armL: ["rest", "up", "wave"],
+      mouth: ["none", "smile", "o", "talking"],
+      toggles: ["blush", "sweat", "grey", "faded", "flip"],
+      emote: ["none", "?", "!", "...", "♥", "zzz", "?!"],
+      bubble: ["none", "Great question!", "Me too.", "✦✦✦"],
+    };
+
+    const ctl = document.getElementById("controls");
+    for (const [name, opts] of Object.entries(groups)) {
+      const g = document.createElement("div");
+      g.className = "group";
+      g.innerHTML = `<b>${name.toUpperCase()}</b>`;
+      opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.textContent = o;
+        b.onclick = () => {
+          Sfx.ensure();
+          Sfx.blip();
+          apply(name, o, b);
+        };
+        g.appendChild(b);
+      });
+      ctl.appendChild(g);
+    }
+
+    function apply(group, o, btn) {
+      const siblings = btn.parentElement.querySelectorAll("button");
+      if (group !== "toggles") siblings.forEach((x) => x.classList.remove("on"));
+      if (group === "state") m.state(o === "none" ? null : o);
+      if (group === "eyes") m.eyes(o);
+      if (group === "costume") m.costume(o);
+      if (group === "armR" || group === "armL") m.arm(group.slice(-1), o);
+      if (group === "mouth") {
+        m.mouth(null);
+        m.talking(false);
+        if (o === "talking") m.talking(true);
+        else if (o !== "none") m.mouth(o);
+      }
+      if (group === "toggles") {
+        const on = !btn.classList.contains("on");
+        btn.classList.toggle("on", on);
+        if (o === "flip") m.flip(on);
+        else m.set(o, on);
+        return;
+      }
+      if (group === "emote") m.emote(o === "none" ? null : o);
+      if (group === "bubble") {
+        if (bubble) bubble.remove();
+        bubble = null;
+        if (o !== "none") {
+          bubble = document.createElement("div");
+          bubble.className = "bubble";
+          bubble.textContent = o;
+          m.anchor.appendChild(bubble);
+        }
+      }
+      btn.classList.add("on");
+    }
+
+    const gal = document.getElementById("gallery");
+    Mascot.EYES.forEach((e) => {
+      const c = document.createElement("div");
+      c.className = "cell";
+      c.innerHTML = `<span>${e}</span>`;
+      gal.appendChild(c);
+      new Mascot({ x: 85, y: 118, scale: 6, eyes: e, parent: c });
+    });
+    Mascot.COSTUMES.forEach((k) => {
+      const c = document.createElement("div");
+      c.className = "cell";
+      c.innerHTML = `<span>${k}</span>`;
+      gal.appendChild(c);
+      new Mascot({ x: 85, y: 118, scale: 6, costume: k, parent: c });
+    });
+  </script>
+</body>
+</html>
