@@ -386,6 +386,8 @@ Deck.add({
       lefty.set("blush", true);
       ctx.sfx("sparkle");
       await ctx.caption("Plot twist: Lefty's a yes-bot too! 👑 Nobody ever hits the brakes. 🚗💨");
+      await ctx.wait(700);
+      await ctx.missingStamp("a real “no” 🙅");
     },
 
     // Mirror tunnel: the echo

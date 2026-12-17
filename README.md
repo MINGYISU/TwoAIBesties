@@ -6,7 +6,7 @@
 
 A fun, animated, click-through HTML deck that **explains how AI language models work to a non-technical audience**.
 
-The story: **what happens when you let two AIs chat with each other forever?** The stars are **Lefty** (orange tag) and **Righty** (teal tag), two chunky pixel "Clawd" mascots. Over 1,000 rounds they over-compliment each other, say what the other wants to hear, lose focus, cheer on mistakes and finally forget everything, ending in *semantic collapse*, where the conversation turns into nonsense.
+The story: **what happens when a human types one opening line, walks away, and lets two AIs chat with each other forever?** The stars are **Lefty** (orange tag) and **Righty** (teal tag), two chunky pixel "Clawd" mascots. Over 1,000 rounds they over-compliment each other, say what the other wants to hear, lose focus, cheer on mistakes and finally forget everything, ending in *semantic collapse*, where the conversation turns into nonsense.
 
 ### 🧠 Tech concepts, made simple
 
@@ -20,9 +20,9 @@ The story: **what happens when you let two AIs chat with each other forever?** T
 | Semantic collapse | 🖨️ Copies of copies until the conversation is gibberish |
 | Stateless chats and memory | 📝 Every new chat starts from zero, and AI apps "remember" by reading a sticky note |
 | Model collapse | 🍕 AIs learning from AI-written text until every lunch idea is pizza |
-| Human-in-the-loop design | 🙋 A goal, a checker, a human and a stop rule fix it |
+| Human-in-the-loop design | 🙋 Each phase gets a gold **MISSING:** stamp (a real “no”, a goal, memory, new info). A human brings back all five, stop rule included |
 
-**Key message:** left alone, AI echoes, drifts and agrees with everything. **Don't over-rely on AI. Keep a human in the loop** to set the goal, check the work, make the final call and know when to stop.
+**Key message:** left alone, AI agrees, drifts, forgets and collapses. **Don't over-rely on AI. Keep a human in the loop** to say “no”, set the goal, hold the memory, bring new information and know when to stop.
 
 - Made for non-technical audiences
 - Retro pixel art, themed scenes, sound effects and background music, all made with code (no images or recordings)

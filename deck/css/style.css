@@ -320,3 +320,9 @@ img.glyph { image-rendering: pixelated; vertical-align: middle; margin: 0 3px; }
 
 /* When a speech bubble is up, move the emote beside the head so it isn't covered. */
 .m-anchor:has(> .bubble) .m-emote { left: calc(100% - 30px); bottom: calc(100% - 3.5 * var(--u, 13px)); transform: none; animation: none; }
+
+/* ---------- "MISSING:" stamp (phase slides 05–08): what a human would have brought ---------- */
+.miss-stamp { position: absolute; right: 22px; top: 16px; z-index: 36; padding: 6px 14px 8px; rotate: -4deg; white-space: nowrap; pointer-events: none;
+              background: #fffdf6; border: 4px solid var(--yellow); box-shadow: 5px 6px 0 rgba(0,0,0,.4);
+              font-family: var(--pixel); font-weight: 700; font-size: 20px; color: #1e1a16; }
+.miss-stamp b { color: #c0392b; }

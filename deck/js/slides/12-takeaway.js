@@ -1,18 +1,20 @@
 /* Two AIs, 1,000 Rounds · © 2026 Mingyi Su · University of Waterloo IST */
 (() => {
+  // Same five things, same order, as slide 09's card and the MISSING stamps on slides 05–08.
   const BADGES = [
+    ["🙅", "A “NO!”"],
     ["🎯", "A GOAL"],
-    ["🧐", "A CHECKER"],
-    ["🙋", "A HUMAN"],
+    ["📝", "MEMORY"],
+    ["🙋", "NEW INFO"],
     ["✋", "A STOP"],
   ];
 
   Deck.style("takeaway", `
     .tkbar { position: absolute; left: 640px; top: 14px; z-index: 20; display: flex; gap: 10px; transform: translateX(-50%); }
-    .tkb { width: 176px; height: 60px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; opacity: 0;
+    .tkb { width: 148px; height: 60px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 8px; opacity: 0;
            background: rgba(27,23,21,.5); border: 3px dashed rgba(255,255,255,.6); color: rgba(255,255,255,.8);
            font-family: var(--pixel); font-weight: 700; font-size: 14px; white-space: nowrap; }
-    .tkb .ic { font-size: 30px; filter: grayscale(1) opacity(.55); }
+    .tkb .ic { font-size: 26px; filter: grayscale(1) opacity(.55); }
     .tkb small { display: block; font-size: 10px; opacity: .7; }
     .tkb.on { background: #fffdf6; border: 3px solid #2f9a4f; color: #1e1a16; box-shadow: 4px 5px 0 rgba(0,0,0,.3); }
     .tkb.on .ic { filter: none; }
@@ -47,6 +49,8 @@
     .tkscoot { position: absolute; left: 0; top: 522px; z-index: 24; font-size: 96px; line-height: 1; pointer-events: none; }
     .tkfood { position: absolute; top: 488px; z-index: 21; display: none; font-size: 46px; line-height: 1; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.3)); }
 
+    .tknote { left: 494px; top: 96px; z-index: 22; display: none; }
+
     .tkfin { position: absolute; left: 640px; top: 100px; z-index: 22; display: none; transform: translateX(-50%); padding: 10px 24px 12px; white-space: nowrap;
              background: rgba(27,23,21,.92); border: 4px solid var(--yellow); box-shadow: 8px 8px 0 rgba(0,0,0,.35);
              font-family: var(--pixel); font-weight: 700; font-size: 28px; color: var(--yellow); }
@@ -58,13 +62,15 @@
     scene: "park",
     hud: false,
     notes:
-      "The answer to 'how do we use AI the right way?': same two bots, same lunch job (from slides 09/10), but this time with four simple tricks. " +
-      "(1) A clear goal: open-ended chats drift (slide 06); with a concrete task and a finish line, the AI can notice when it wanders off. " +
-      "(2) Different jobs: give one AI the job of finding mistakes (a 'checker' or 'reviewer'), so a 'no' is actually allowed. This helps, " +
-      "but similar AIs still share blind spots (slide 11), so it doesn't replace humans for important work. " +
-      "(3) A human in the loop: people bring fresh, real-world facts the bots can't guess (Sam is vegan!) and make the final call (slide 09). " +
-      "(4) A stop rule: stop when the job is done, or after N rounds / a budget. That's what prevents the 9,999-email weekend (slide 11). " +
-      "Big takeaway: AI works best WITH us. Two AIs left alone together echo (05), drift (06), forget (07) and collapse into mush (08). " +
+      "The answer to 'how do we use AI the right way?': same two bots, same lunch job (from slides 09/10), but this time with five simple tricks: " +
+      "the same five things as slide 09's card and the MISSING stamps, in the same order. " +
+      "(1) A real 'no': give one AI the job of finding mistakes (a 'checker' or 'reviewer'), so a 'no' is actually allowed, and be ready to say no yourself. " +
+      "This helps, but similar AIs still share blind spots (slide 11), so it doesn't replace humans for important work. " +
+      "(2) A goal: open-ended chats drift (slide 06); with a concrete task and a finish line, the AI can notice when it wanders off. " +
+      "(3) Memory: every new chat starts with an empty whiteboard (slides 07/10), so you are the memory: restate the goal, key facts and decisions each time. " +
+      "(4) New info: people bring fresh, real-world facts the bots can't guess (Sam is vegan!) and make the final call (slide 09). " +
+      "(5) A stop: stop when the job is done, or after N rounds / a budget. That's what prevents the 9,999-email weekend (slide 11). " +
+      "Big takeaway: AI works best WITH us. Two AIs left alone together agree (05), drift (06), forget (07) and collapse into mush (08). " +
       "So are they besties? Sure, but the best team has a human in it.",
 
     setup(ctx) {
@@ -85,6 +91,9 @@
       s.face = s.gpsEl.querySelector(".face");
       s.msg = s.gpsEl.querySelector(".msg");
 
+      s.note = ctx.el("div", "memo tknote",
+        "<h4>📝 READ ME FIRST!</h4><p>• Team lunch = falafel 🥙</p><p>• NO beans! 🚫</p><p>• Stop after 20 rounds ✋</p>" +
+        '<div class="sig">— your human 🙋</div>');
       s.jobs = [[s.lefty, "a", "✍️ WRITER"], [s.righty, "b", "🧐 CHECKER"]].map(([m, k, t]) => ctx.el("div", "tkjob " + k, t, m.anchor));
       s.human = ctx.el("div", "tkh", "🧑‍💼");
       s.hsay = ctx.el("div", "tksay");
@@ -172,11 +181,11 @@
     },
 
     steps: [
-      // The four tricks + trick 1: a goal
+      // The five tricks + trick 1: a checker who can say "no"
       async function (ctx) {
         const s = this.s;
         const { lefty, righty } = s;
-        await ctx.caption("So how DO we use AI the right way? Four small tricks! ✨");
+        await ctx.caption("So how DO we use AI the right way? Five small tricks! ✨");
         for (const b of s.badges) {
           ctx.sfx("pop");
           await ctx.anim(b, [{ opacity: 0, translate: "0 -30px" }, { opacity: 1, translate: "0 0" }], { duration: 220, easing: "steps(4)" });
@@ -184,34 +193,8 @@
         }
         await ctx.wait(1300);
 
-        await ctx.caption("Trick 1: give them a clear goal. 🎯");
+        await ctx.caption("Trick 1: let one of them say “no”. 🧐");
         await this.light(ctx, 0);
-        s.gpsEl.style.display = "block";
-        ctx.sfx("jump");
-        await ctx.anim(s.gpsEl, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], { duration: 260, easing: "steps(4)" });
-        await ctx.wait(900);
-        ctx.caption(null);
-
-        await ctx.say(lefty, "Team lunch! Falafel? 🥙", { side: "left", mood: "happy" });
-        await ctx.wait(250);
-        await ctx.say(righty, "Round, like planets! 🪐", { side: "right", mood: "star" });
-        await this.gps(ctx, 2, "(¬_¬)", "OFF ROUTE!", "bonk");
-        await ctx.wait(300);
-        righty.set("sweat", true);
-        await ctx.say(righty, "…oops! Back to lunch! 🎯", { side: "right", mood: "flat" });
-        righty.set("sweat", false);
-        await this.gps(ctx, 0, "(^‿^)", "ON ROUTE ✓", "ding");
-        righty.eyes("happy");
-        await ctx.caption("With a goal, they notice when they drift. (Unlike the boat! ⛵)");
-      },
-
-      // Trick 2: a checker who can say "no"
-      async function (ctx) {
-        const s = this.s;
-        const { lefty, righty } = s;
-        [lefty, righty].forEach((m) => ctx.unsay(m));
-        await ctx.caption("Trick 2: give one of them a different job. 🧐");
-        await this.light(ctx, 1);
         for (const j of s.jobs) {
           j.style.display = "block";
           ctx.sfx("pop");
@@ -238,13 +221,63 @@
         await ctx.caption("A real “no” catches mistakes. (Remember Feb 30? 📅)");
       },
 
-      // Trick 3: a human in the loop
+      // Trick 2: a goal
       async function (ctx) {
         const s = this.s;
         const { lefty, righty } = s;
         [lefty, righty].forEach((m) => ctx.unsay(m));
-        await ctx.caption("Trick 3: keep a human in the loop. 🙋");
+        await ctx.caption("Trick 2: give them a clear goal. 🎯");
+        await this.light(ctx, 1);
+        s.gpsEl.style.display = "block";
+        ctx.sfx("jump");
+        await ctx.anim(s.gpsEl, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], { duration: 260, easing: "steps(4)" });
+        await ctx.wait(900);
+        ctx.caption(null);
+
+        await ctx.say(lefty, "Team lunch! Falafel? 🥙", { side: "left", mood: "happy" });
+        await ctx.wait(250);
+        await ctx.say(righty, "Round, like planets! 🪐", { side: "right", mood: "star" });
+        await this.gps(ctx, 2, "(¬_¬)", "OFF ROUTE!", "bonk");
+        await ctx.wait(300);
+        righty.set("sweat", true);
+        await ctx.say(righty, "…oops! Back to lunch! 🎯", { side: "right", mood: "flat" });
+        righty.set("sweat", false);
+        await this.gps(ctx, 0, "(^‿^)", "ON ROUTE ✓", "ding");
+        righty.eyes("happy");
+        await ctx.caption("With a goal, they notice when they drift. (Unlike the boat! ⛵)");
+      },
+
+      // Trick 3: memory (you are the memory: the note from slide 10)
+      async function (ctx) {
+        const s = this.s;
+        const { lefty, righty } = s;
+        [lefty, righty].forEach((m) => ctx.unsay(m));
+        await ctx.caption("Trick 3: be their memory. 📝");
         await this.light(ctx, 2);
+        await ctx.wait(500);
+        ctx.caption(null);
+
+        await ctx.say(lefty, "New chat! Hi, I'm an AI assistant! 😊", { side: "left", mood: "happy" });
+        await ctx.wait(250);
+        s.note.style.display = "block";
+        ctx.sfx("pop");
+        await ctx.anim(s.note, [{ opacity: 0, translate: "0 -120px", rotate: "-10deg" }, { opacity: 1, translate: "0 0", rotate: "2deg" }],
+          { duration: 320, easing: "cubic-bezier(.3,1.5,.5,1)" });
+        await ctx.wait(400);
+        await ctx.say(righty, "Ooh, a note! 📝", { side: "right", mood: "star" });
+        await ctx.wait(250);
+        await ctx.say(lefty, "Falafel, no beans. Got it! ✔", { side: "left", mood: "happy" });
+        await ctx.caption("Every new chat starts from zero. <em>You</em> bring back what matters. 📝");
+      },
+
+      // Trick 4: new info from a human in the loop
+      async function (ctx) {
+        const s = this.s;
+        const { lefty, righty } = s;
+        [lefty, righty].forEach((m) => ctx.unsay(m));
+        await this.hide(ctx, s.note);
+        await ctx.caption("Trick 4: bring them new info. 🙋");
+        await this.light(ctx, 3);
         await ctx.wait(500);
 
         s.human.style.display = "block";
@@ -261,14 +294,14 @@
         await ctx.caption("Humans bring fresh, real info that no bot can guess. ✨");
       },
 
-      // Trick 4: a stop rule
+      // Trick 5: a stop rule
       async function (ctx) {
         const s = this.s;
         const { lefty, righty } = s;
         [lefty, righty].forEach((m) => ctx.unsay(m));
         await this.hide(ctx, s.hsay);
-        await ctx.caption("Trick 4: a stop rule. Job done? Chat done. ✋");
-        await this.light(ctx, 3);
+        await ctx.caption("Trick 5: a stop rule. Job done? Chat done. ✋");
+        await this.light(ctx, 4);
         s.chip.style.display = "block";
         ctx.sfx("pop");
         await ctx.anim(s.chip, [{ opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1 }], { duration: 240, easing: "steps(4)" });
@@ -320,9 +353,9 @@
           m.emote(null);
         });
         await this.hide(ctx, s.hsay);
-        await ctx.caption("Two AIs alone: they echo, drift and turn to mush. 🌀");
+        await ctx.caption("Two AIs alone: they agree, drift, forget and turn to mush. 🌀");
         await ctx.wait(2600);
-        await ctx.caption("Add a goal, a checker, a human and a stop… lunch! 🥙");
+        await ctx.caption("Add a “no”, a goal, memory, new info and a stop… lunch! 🥙");
         for (const b of s.badges) {
           ctx.sfx("blip", 1.6);
           await ctx.anim(b, [{ translate: "0 0" }, { translate: "0 -14px" }, { translate: "0 0" }], { duration: 260, easing: "steps(3)" });

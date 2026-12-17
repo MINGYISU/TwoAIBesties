@@ -335,6 +335,8 @@
         await ctx.say(lefty, "Whoa. Deep. 🤯", { side: "left", cps: 20 });
         await ctx.wait(500);
         await ctx.caption("Nobody in the chat ever says <em>“hey, back to the topic!”</em> So they never turn around.");
+        await ctx.wait(700);
+        await ctx.missingStamp("a goal 🎯");
       },
 
       // Cosmic gratitude: the bliss attractor

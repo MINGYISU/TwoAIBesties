@@ -39,8 +39,8 @@ I18n.add({
   "Back to <em>round 1</em>… when they were total strangers.": `回到<em>第1回合</em>……那时候它们还是陌生人。`,
 
   // ===== 03 Meet the cast =====
-  "Opens on ROUND 1 right after the rewind: two fresh AIs who've never met anyone (\"just itself\" quietly foreshadows the copy-paste twist). Then the fighting-game intro. Their stats are identical on purpose — let people spot that. The stats are deliberately anthropomorphic (fav color, hobbies) — a later slide busts this: they just guess the next word. Punchline: it's literally the SAME AI opened in two windows. Only the name tags differ. The jinx at the end = same brain, same thoughts.":
-    `倒带结束，停在第1回合：两个从没见过任何人的全新AI（“只有自己”其实是在悄悄预告后面的复制粘贴反转）。然后是格斗游戏式的角色介绍。它们的属性故意一模一样——让大家自己发现。这些属性故意写得很拟人（最爱颜色、爱好）——后面会辟谣：它们只是在猜下一个词。笑点：它俩根本就是同一个AI开了两个窗口，只有名牌不一样。结尾的“撞词”= 同一个脑子，同款想法。`,
+  "Opens on ROUND 1 right after the rewind: two fresh AIs who've never met anyone (\"just itself\" quietly foreshadows the copy-paste twist). Then the fighting-game intro. Their stats are identical on purpose — let people spot that. The stats are deliberately anthropomorphic (fav color, hobbies) — a later slide busts this: they just guess the next word. Punchline: it's literally the SAME AI opened in two windows. Only the name tags differ. Rules card: a chat AI never speaks first, so a human types ONE opening line ('Say hi!') and leaves. That is the only human input until slide 09, when a human steps back in. The jinx at the end = same brain, same thoughts.":
+    `倒带结束，停在第1回合：两个从没见过任何人的全新AI（“只有自己”其实是在悄悄预告后面的复制粘贴反转）。然后是格斗游戏式的角色介绍。它们的属性故意一模一样——让大家自己发现。这些属性故意写得很拟人（最爱颜色、爱好）——后面会辟谣：它们只是在猜下一个词。笑点：它俩根本就是同一个AI开了两个窗口，只有名牌不一样。规则卡：聊天AI从来不会先开口，所以得有个人类先打一句开场白（“打个招呼！”），然后离开。在第09页人类重新出现之前，这是唯一的一次人类输入。结尾的“撞词”= 同一个脑子，同款想法。`,
   "PLAYER 1": `玩家 1`,
   "PLAYER 2": `玩家 2`,
   "SPECIES": `物种`,
@@ -75,19 +75,23 @@ I18n.add({
   "THE EXPERIMENT": `本次实验`,
   "Two AIs. One chat room.": `两个AI，一个聊天室。`,
   "Each reply = the other's next question.": `每次回复 = 对方的下一个问题。`,
-  "No humans allowed.": `人类勿入。`,
-  "Keep going for 1,000 rounds.": `一口气聊满1000回合。`,
+  "A human types “Say hi!”… and leaves. 👋":
+    `人类说句“打个招呼！”就走。👋`,
+  "No more humans. 1,000 rounds.":
+    `之后再无人类。聊满1000回合。`,
   "Nobody leaves. 🔒": `谁也不许走。🔒`,
   "JINX!": `撞词了！`,
   "…you go first.": `……你先请。`,
   "Same brain, same thoughts. This is going to be a <em>long</em> 1,000 rounds.": `同一个脑子，同款想法。这1000回合……怕是<em>有点长</em>。`,
 
   // ===== 04 First date =====
-  "Rounds 1–10 feel like a perfect first date: super polite, everything in common. Slot machine = how an AI really talks: it guesses the next word (technically 'word pieces'), one at a time, picking something likely. The odds shown are made up for illustration. This busts the profile cards from 'Meet the cast': no real favorite color or hobbies. Tip jar = how they were trained: people rated answers and the AI learned 'nice gets a thumbs up'. Researchers call the over-agreeing 'sycophancy'. Two people-pleasers on a date = endless compliments… foreshadowing the echo chamber.":
-    `第1–10回合就像一场完美的初次约会：超级有礼貌，兴趣爱好全都撞上。老虎机 = AI真实的说话方式：它一次猜一个词（严格说是“词片段”），挑一个概率高的。图上的概率是为了演示瞎编的。这就辟了“角色介绍”里那张档案的谣：没有真正的最爱颜色，也没有爱好。打赏罐 = 它们的训练方式：人类给回答打分，AI学到“嘴甜有赞”。研究者把这种过度附和叫做“谄媚（sycophancy）”。两个讨好型人格约会 = 夸夸不断……给后面的回音室埋伏笔。`,
+  "Rounds 1–10 feel like a perfect first date: super polite, everything in common. Round 1 is the AIs answering the human's single opening line ('Say hi!'); after that it's just the two of them. Slot machine = how an AI really talks: it guesses the next word (technically 'word pieces'), one at a time, picking something likely. The odds shown are made up for illustration. This busts the profile cards from 'Meet the cast': no real favorite color or hobbies. Tip jar = how they were trained: people rated answers and the AI learned 'nice gets a thumbs up'. Researchers call the over-agreeing 'sycophancy'. Two people-pleasers on a date = endless compliments… foreshadowing the echo chamber.":
+    `第1–10回合就像一场完美的初次约会：超级有礼貌，兴趣爱好全都撞上。第1回合其实是两个AI在回应人类唯一的那句开场白（“打个招呼！”）；从那以后就只剩它俩了。老虎机 = AI真实的说话方式：它一次猜一个词（严格说是“词片段”），挑一个概率高的。图上的概率是为了演示瞎编的。这就辟了“角色介绍”里那张档案的谣：没有真正的最爱颜色，也没有爱好。打赏罐 = 它们的训练方式：人类给回答打分，AI学到“嘴甜有赞”。研究者把这种过度附和叫做“谄媚（sycophancy）”。两个讨好型人格约会 = 夸夸不断……给后面的回音室埋伏笔。`,
   "ROUNDS 1–10": `第 1–10 回合`,
   "the first date ♥": `初次约会 ♥`,
-  "Round 1. Candles. Roses. Basically… a <em>first date.</em>": `第1回合。蜡烛，玫瑰。妥妥的……<em>初次约会</em>。`,
+  "Candles. Roses. Basically… a <em>first date.</em>":
+    `蜡烛，玫瑰。妥妥的……<em>初次约会</em>。`,
+  "Round 1. The human's one line, “Say hi!”, kicks things off… 👋": `第1回合。人类唯一的那句“打个招呼！”拉开了序幕……👋`,
   "So… tell me about yourself!": `那个……介绍一下你自己吧！`,
   "<span class=\"hl\">Great question!</span> I'm an AI assistant!": `<span class="hl">问得好！</span>我是AI助手！`,
   "What's your favorite color?": `你最喜欢什么颜色？`,
