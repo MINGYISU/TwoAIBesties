@@ -161,6 +161,15 @@
       await this.tween(r0, r1, ms, (r) => e.style.setProperty("--r", r + "px"), ease.inOut);
       if (r1 >= 900) e.style.display = "none";
     }
+    /** Gold "MISSING:" stamp (top-right) naming what a human would have brought to this phase; stays until the slide ends.
+        `pos` (optional CSS) moves it where the scene is busy; `pos.stack` puts the item on its own line. */
+    async missingStamp(html, pos) {
+      const { stack, ...place } = pos || {};
+      const e = this.css(this.el("div", "miss-stamp", "<b>MISSING:</b>" + (stack ? "<br>" : " ") + html), place);
+      this.sfx("stamp");
+      await this.anim(e, [{ opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1 }], { duration: 260, easing: "steps(4)" });
+      return e;
+    }
     /** Element box in slide coordinates (unscaled 1280-wide space). */
     pos(e) {
       const r = e.getBoundingClientRect();

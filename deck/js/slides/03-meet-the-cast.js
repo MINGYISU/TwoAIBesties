@@ -39,6 +39,8 @@ Deck.add({
     "Then the fighting-game intro. Their stats are identical on purpose — let people spot that. " +
     "The stats are deliberately anthropomorphic (fav color, hobbies) — a later slide busts this: they just guess the next word. " +
     "Punchline: it's literally the SAME AI opened in two windows. Only the name tags differ. " +
+    "Rules card: a chat AI never speaks first, so a human types ONE opening line ('Say hi!') and leaves. " +
+    "That is the only human input until slide 09, when a human steps back in. " +
     "The jinx at the end = same brain, same thoughts.",
 
   setup(ctx) {
@@ -268,9 +270,9 @@ Deck.add({
       s.rules = ctx.el("div", "card rules",
         "<h2>THE EXPERIMENT</h2><ol>" +
         "<li><b>1.</b> Two AIs. One chat room.</li>" +
-        "<li><b>2.</b> Each reply = the other's next question.</li>" +
-        "<li><b>3.</b> No humans allowed.</li>" +
-        "<li><b>4.</b> Keep going for 1,000 rounds.</li>" +
+        "<li><b>2.</b> A human types “Say hi!”… and leaves. 👋</li>" +
+        "<li><b>3.</b> Each reply = the other's next question.</li>" +
+        "<li><b>4.</b> No more humans. 1,000 rounds.</li>" +
         "<li><b>5.</b> Nobody leaves. 🔒</li></ol>");
       await ctx.anim(s.rules, { opacity: [0, 1] }, 200);
       const items = [...s.rules.querySelectorAll("li")];

@@ -70,11 +70,13 @@
     notes:
       "A human interrupts. Left alone, two AIs only ever see their own echoes: every reply is a guess based on the chat so far, " +
       "and after hundreds of rounds the chat so far is just… them. Nothing new ever comes in. " +
-      "A human breaks the loop by adding the things the two AIs can't give each other: " +
-      "(1) a real goal, so the chat doesn't drift off to the cosmos (slide 06); " +
-      "(2) fresh facts, a new 'original' to work from instead of copies of copies (slide 08); " +
-      "(3) disagreement: someone who says 'no, that's wrong' (the AIs are trained people-pleasers and mostly agree with each other, slides 04–05); " +
-      "(4) a reason to stop, so it doesn't run all night. " +
+      "The last human they saw typed one line at round 0 and left. Now a human steps back in and breaks the loop by adding the five things the two AIs can't give each other, " +
+      "one per phase we just watched (the gold MISSING stamps): " +
+      "(1) a real 'no': someone who says 'that's wrong' (the AIs are trained people-pleasers and mostly agree with each other, slides 04–05); " +
+      "(2) a goal, so the chat doesn't drift off to the cosmos (slide 06); " +
+      "(3) memory: the human remembers how it started and what was decided, even when it has fallen off the whiteboard (slide 07); " +
+      "(4) new info, a fresh 'original' to work from instead of copies of copies (slide 08); " +
+      "(5) a stop, so it doesn't run all night. " +
       "This is called 'human in the loop'. Real multi-AI setups also add simple guard rails: a clear task, a round limit, and a human who checks the result. " +
       "The fix is not permanent: the human's message is still in the chat, but once the AIs only talk to each other again, " +
       "their own echoes pile up and push it out of view (slide 07's whiteboard). So they slide right back into the loop.",
@@ -275,7 +277,7 @@
         await this.human(ctx, "…that wasn't a question.");
         lefty.arm("R", "rest");
         [lefty, righty].forEach((m) => m.eyes("side").set("sweat"));
-        await ctx.caption("Finally! A <em>human</em> steps in. ✋");
+        await ctx.caption("Finally! A <em>human</em> steps back in. ✋");
       },
 
       // A fresh original: real input, a real goal, and a "no"
@@ -358,10 +360,11 @@
         s.card = ctx.el("div", "hitl",
           '<div class="k">🙋 WHAT THE HUMAN BROUGHT</div>' +
           [
-            ["🧭", "A GOAL", "no more drifting off 🌌"],
-            ["📄", "FRESH FACTS", "no more copies of copies 🖨️"],
             ["🙅", "A “NO!”", "no more yes-bots 👑"],
-            ["✋", "A STOP BUTTON", "no more chatting till 3 AM 🕒"],
+            ["🎯", "A GOAL", "no more drifting off 🌌"],
+            ["📝", "MEMORY", "no more forgetting the start 🧱"],
+            ["📄", "NEW INFO", "no more copies of copies 🖨️"],
+            ["✋", "A STOP", "no more chatting till 3 AM 🕒"],
           ].map(([ic, b, t]) => `<div class="row"><span class="ic">${ic}</span><b>${b}</b><i>→ ${t}</i><em>✔</em></div>`).join(""));
         ctx.sfx("whoosh");
         await ctx.anim(s.card, [{ transform: "translate(-50%, -60px)", opacity: 0 }, { transform: "translate(-50%, 0)", opacity: 1 }], { duration: 300, easing: "steps(5)" });
@@ -375,7 +378,7 @@
           await ctx.wait(700);
           ctx.sfx("ding");
           await ctx.anim(rows[i].querySelector("em"), [{ opacity: 0, scale: 2 }, { opacity: 1, scale: 1 }], { duration: 180, easing: "steps(3)" });
-          if (i === 2) {
+          if (i === 0) {
             await ctx.wait(300);
             await ctx.say(righty, "“No”?? What's that?! 😳", { side: "right", mood: "shocked" });
             await ctx.wait(200);

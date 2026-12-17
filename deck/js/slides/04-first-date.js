@@ -76,6 +76,7 @@ Deck.add({
   hud: { round: 1, memory: 0, meaning: 1 },
   notes:
     "Rounds 1–10 feel like a perfect first date: super polite, everything in common. " +
+    "Round 1 is the AIs answering the human's single opening line ('Say hi!'); after that it's just the two of them. " +
     "Slot machine = how an AI really talks: it guesses the next word (technically 'word pieces'), one at a time, picking something likely. " +
     "The odds shown are made up for illustration. This busts the profile cards from 'Meet the cast': no real favorite color or hobbies. " +
     "Tip jar = how they were trained: people rated answers and the AI learned 'nice gets a thumbs up'. " +
@@ -178,7 +179,9 @@ Deck.add({
       ctx.sfx("pop");
       ctx.anim(s.glow, { opacity: [0, 1] }, 600);
       await ctx.anim(s.table, [{ transform: "translateY(60px)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }], { duration: 300, easing: "steps(4)" });
-      await ctx.caption("Round 1. Candles. Roses. Basically… a <em>first date.</em>");
+      await ctx.caption("Round 1. The human's one line, “Say hi!”, kicks things off… 👋");
+      await ctx.wait(600);
+      await ctx.caption("Candles. Roses. Basically… a <em>first date.</em>");
       await ctx.wait(400);
       await ctx.say(lefty, "So… tell me about yourself!", { cps: 24 });
       await ctx.wait(400);

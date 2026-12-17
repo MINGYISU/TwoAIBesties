@@ -420,6 +420,8 @@
         await ctx.anim(s.fsay, [{ scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 220, easing: "steps(3)" });
         await ctx.wait(1300);
         await ctx.caption("Whatever gets wiped is just… <em>gone</em>. Total goldfish memory! 🐟");
+        await ctx.wait(700);
+        await ctx.missingStamp("memory 📝", { right: "auto", left: "24px", top: "530px", stack: true }); // floor, left of Lefty: the board fills the top
       },
 
       // Pop quiz: the 🧡 brick gets wiped right before the question

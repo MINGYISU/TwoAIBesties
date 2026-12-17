@@ -581,7 +581,9 @@
         await Promise.all(ls.map((e, i) => ctx.anim(e, [0, -4, 4, -4, 4, 0].map((x) => ({ translate: `${x}px ${i % 2 ? 2 : -2}px` })), { duration: 420, easing: "steps(6)" })));
         await this.crumble(ctx);
         await ctx.caption("<em>Semantic collapse</em>: still talking… with nothing left to say.");
-        await ctx.wait(3200);
+        await ctx.wait(1200);
+        await ctx.missingStamp("new info 📄");
+        await ctx.wait(2000);
         await ctx.caption("Is there ANYONE who can stop them?! ✋");
       },
     ],

@@ -2,8 +2,8 @@
 /* 简体中文 · slides 10–14 (human, next morning, why care, takeaway, bloopers). */
 I18n.add({
   // ===== 10 A human interrupts =====
-  "A human interrupts. Left alone, two AIs only ever see their own echoes: every reply is a guess based on the chat so far, and after hundreds of rounds the chat so far is just… them. Nothing new ever comes in. A human breaks the loop by adding the things the two AIs can't give each other: (1) a real goal, so the chat doesn't drift off to the cosmos (slide 06); (2) fresh facts, a new 'original' to work from instead of copies of copies (slide 08); (3) disagreement: someone who says 'no, that's wrong' (the AIs are trained people-pleasers and mostly agree with each other, slides 04–05); (4) a reason to stop, so it doesn't run all night. This is called 'human in the loop'. Real multi-AI setups also add simple guard rails: a clear task, a round limit, and a human who checks the result. The fix is not permanent: the human's message is still in the chat, but once the AIs only talk to each other again, their own echoes pile up and push it out of view (slide 07's whiteboard). So they slide right back into the loop.":
-    `人类插嘴了。放任不管的话，两个AI看到的永远只有自己的回音：每次回复都是基于目前聊天的猜测，而聊了几百回合之后，“目前的聊天”就只剩……它们自己。新东西一点都进不来。人类打破循环的方式，是带来这两个AI给不了彼此的东西：（1）一个真正的目标，聊天就不会飘到外太空去（第06页）；（2）新鲜的事实，一份新的“原件”，而不是复印件的复印件（第08页）；（3）反对意见：有人会说“不，这不对”（AI是训练出来的讨好型人格，基本互相附和，第04–05页）；（4）一个停下来的理由，别让它们聊通宵。这叫“人在回路中（human in the loop）”。真实的多AI系统还会加上简单的护栏：明确的任务、回合上限，以及一个检查结果的人。这个办法不是一劳永逸的：人类的那条消息还在聊天里，但一旦AI们又只和彼此说话，它们自己的回音就会越堆越多，把那条消息挤出视野（第07页的白板）。于是它们又滑回了循环。`,
+  "A human interrupts. Left alone, two AIs only ever see their own echoes: every reply is a guess based on the chat so far, and after hundreds of rounds the chat so far is just… them. Nothing new ever comes in. The last human they saw typed one line at round 0 and left. Now a human steps back in and breaks the loop by adding the five things the two AIs can't give each other, one per phase we just watched (the gold MISSING stamps): (1) a real 'no': someone who says 'that's wrong' (the AIs are trained people-pleasers and mostly agree with each other, slides 04–05); (2) a goal, so the chat doesn't drift off to the cosmos (slide 06); (3) memory: the human remembers how it started and what was decided, even when it has fallen off the whiteboard (slide 07); (4) new info, a fresh 'original' to work from instead of copies of copies (slide 08); (5) a stop, so it doesn't run all night. This is called 'human in the loop'. Real multi-AI setups also add simple guard rails: a clear task, a round limit, and a human who checks the result. The fix is not permanent: the human's message is still in the chat, but once the AIs only talk to each other again, their own echoes pile up and push it out of view (slide 07's whiteboard). So they slide right back into the loop.":
+    `人类插嘴了。放任不管的话，两个AI看到的永远只有自己的回音：每次回复都是基于目前聊天的猜测，而聊了几百回合之后，“目前的聊天”就只剩……它们自己。新东西一点都进不来。它们上一次见到人类，还是第0回合那句开场白，之后人类就走了。现在人类重新出场，带来这两个AI给不了彼此的五样东西，正好对应我们刚看完的每个阶段（那些金色的“缺少”印章）：（1）一句真正的“不”：有人会说“这不对”（AI是训练出来的讨好型人格，基本互相附和，第04–05页）；（2）一个目标，聊天就不会飘到外太空去（第06页）；（3）记忆：就算开头已经从白板上被擦掉，人类也记得聊天是怎么开始的、之前定了什么（第07页）；（4）新信息，一份新鲜的“原件”，而不是复印件的复印件（第08页）；（5）一个停止，别让它们聊通宵。这叫“人在回路中（human in the loop）”。真实的多AI系统还会加上简单的护栏：明确的任务、回合上限，以及一个检查结果的人。这个办法不是一劳永逸的：人类的那条消息还在聊天里，但一旦AI们又只和彼此说话，它们自己的回音就会越堆越多，把那条消息挤出视野（第07页的白板）。于是它们又滑回了循环。`,
   "ERR: ¯\\_(ツ)_/¯": `错误：¯\\_(ツ)_/¯`,
   "❚❚ PAUSE": `❚❚ 暂停`,
   "TEAM LUNCH 🍽️": `团建午餐 🍽️`,
@@ -14,7 +14,8 @@ I18n.add({
   "Round 1,000… and still going. Nobody is stopping them. 🌀": `第1,000回合……还在聊。没人拦着它们。🌀`,
   "STOP!! What are you two even SAYING?! 😳": `停！！你俩到底在说啥啊？！😳`,
   "…um. Hi? 👋": `……呃。嗨？👋`,
-  "Finally! A <em>human</em> steps in. ✋": `终于！<em>人类</em>出手了。✋`,
+  "Finally! A <em>human</em> steps back in. ✋":
+    `终于！<em>人类</em>回来了。✋`,
   "Real question: team lunch for 6. One is vegan. $60 total. Ideas?": `说正事：6个人团建午餐，1位纯素食者，一共$60。有啥主意？`,
   "Something NEW to work with: a fresh original! ✨": `终于有新东西可以用了：全新的原件！✨`,
   "$60 ÷ 6 = $10 each! 🧮": `$60 ÷ 6 = 每人$10！🧮`,
@@ -29,11 +30,12 @@ I18n.add({
   "🙋 WHAT THE HUMAN BROUGHT": `🙋 人类带来了啥`,
   "A GOAL": `一个目标`,
   "→ no more drifting off 🌌": `→ 不再跑偏 🌌`,
-  "FRESH FACTS": `新鲜事实`,
+  "NEW INFO":
+    `新信息`,
   "→ no more copies of copies 🖨️": `→ 不再复印复印件 🖨️`,
   "A “NO!”": `一句“不！”`,
   "→ no more yes-bots 👑": `→ 不再有应声虫 👑`,
-  "A STOP BUTTON": `一个停止按钮`,
+  "→ no more forgetting the start 🧱": `→ 不再忘了开头 🧱`,
   "→ no more chatting till 3 AM 🕒": `→ 不再聊到凌晨3点 🕒`,
   "“No”?? What's that?! 😳": `“不”？？这是什么神奇的词？！😳`,
   "Never heard of it! 😅": `没听说过！😅`,
@@ -157,42 +159,52 @@ I18n.add({
   "So how do we use AI the <em>right</em> way? 🤔": `那我们该怎么<em>正确</em>地使用AI？🤔`,
 
   // ===== 13 Takeaway =====
-  "The answer to 'how do we use AI the right way?': same two bots, same lunch job (from slides 09/10), but this time with four simple tricks. (1) A clear goal: open-ended chats drift (slide 06); with a concrete task and a finish line, the AI can notice when it wanders off. (2) Different jobs: give one AI the job of finding mistakes (a 'checker' or 'reviewer'), so a 'no' is actually allowed. This helps, but similar AIs still share blind spots (slide 11), so it doesn't replace humans for important work. (3) A human in the loop: people bring fresh, real-world facts the bots can't guess (Sam is vegan!) and make the final call (slide 09). (4) A stop rule: stop when the job is done, or after N rounds / a budget. That's what prevents the 9,999-email weekend (slide 11). Big takeaway: AI works best WITH us. Two AIs left alone together echo (05), drift (06), forget (07) and collapse into mush (08). So are they besties? Sure, but the best team has a human in it.":
-    `“怎么正确使用AI？”的答案：还是那两个机器人，还是那顿午餐（来自第09/10页），但这次加了四个简单的招数。（1）明确的目标：不设限的聊天会跑偏（第06页）；有了具体任务和终点线，AI就能察觉自己什么时候跑偏。（2）分工不同：让一个AI专门负责找错（“检查员”或“审核员”），这样“不”才真的被允许说出口。这有帮助，但相似的AI仍有相同的盲区（第11页），所以重要的事不能代替人类。（3）人在回路中：人类带来机器人猜不到的、新鲜的真实世界信息（Sam是纯素食者！），并且做最终决定（第09页）。（4）停止规则：任务完成就停，或者到N回合/预算用完就停。这就是防止出现“周末9,999封邮件”的办法（第11页）。最大的收获：AI和我们一起用才最好。两个AI单独凑一块儿，会回音（05）、跑偏（06）、失忆（07），最后崩成一团糊（08）。那它们是铁铁吗？当然是，但最强的团队里得有个人类。`,
+  "The answer to 'how do we use AI the right way?': same two bots, same lunch job (from slides 09/10), but this time with five simple tricks: the same five things as slide 09's card and the MISSING stamps, in the same order. (1) A real 'no': give one AI the job of finding mistakes (a 'checker' or 'reviewer'), so a 'no' is actually allowed, and be ready to say no yourself. This helps, but similar AIs still share blind spots (slide 11), so it doesn't replace humans for important work. (2) A goal: open-ended chats drift (slide 06); with a concrete task and a finish line, the AI can notice when it wanders off. (3) Memory: every new chat starts with an empty whiteboard (slides 07/10), so you are the memory: restate the goal, key facts and decisions each time. (4) New info: people bring fresh, real-world facts the bots can't guess (Sam is vegan!) and make the final call (slide 09). (5) A stop: stop when the job is done, or after N rounds / a budget. That's what prevents the 9,999-email weekend (slide 11). Big takeaway: AI works best WITH us. Two AIs left alone together agree (05), drift (06), forget (07) and collapse into mush (08). So are they besties? Sure, but the best team has a human in it.":
+    `“怎么正确使用AI？”的答案：还是那两个机器人，还是那顿午餐（来自第09/10页），但这次加了五个简单的招数：和第09页的卡片、还有那些“缺少”印章是同样的五样东西，顺序也一样。（1）一句真正的“不”：让一个AI专门负责找错（“检查员”或“审核员”），这样“不”才真的被允许说出口，你自己也要敢说不。这有帮助，但相似的AI仍有相同的盲区（第11页），所以重要的事不能代替人类。（2）一个目标：不设限的聊天会跑偏（第06页）；有了具体任务和终点线，AI就能察觉自己什么时候跑偏。（3）记忆：每个新聊天都从一块空白板开始（第07/10页），所以你就是它的记忆：每次都把目标、关键事实和决定重新说一遍。（4）新信息：人类带来机器人猜不到的、新鲜的真实世界信息（Sam是纯素食者！），并且做最终决定（第09页）。（5）一个停止：任务完成就停，或者到N回合/预算用完就停。这就是防止出现“周末9,999封邮件”的办法（第11页）。最大的收获：AI和我们一起用才最好。两个AI单独凑一块儿，会互相附和（05）、跑偏（06）、失忆（07），最后崩成一团糊（08）。那它们是铁铁吗？当然是，但最强的团队里得有个人类。`,
   "TRICK 1": `招数 1`,
   "TRICK 2": `招数 2`,
   "TRICK 3": `招数 3`,
   "TRICK 4": `招数 4`,
-  "A CHECKER": `一个检查员`,
-  "A HUMAN": `一位人类`,
-  "A STOP": `一个停止规则`,
+  "TRICK 5":
+    `招数 5`,
+  "A STOP":
+    `一个停止`,
   "GOAL: 🥙 team lunch": `目标：🥙 团建午餐`,
   "✍️ WRITER": `✍️ 写手`,
   "🧐 CHECKER": `🧐 检查员`,
   "✋ STOP AT: job done (or 20)": `✋ 停止条件：任务完成（或满20回合）`,
   "<b>STOP</b>": `<b>停</b>`,
   "AI works best <em>with</em> us. 🤝": `AI要<em>和我们一起</em>才最好用。🤝`,
-  "So how DO we use AI the right way? Four small tricks! ✨": `那到底该怎么正确使用AI？四个小招数！✨`,
-  "Trick 1: give them a clear goal. 🎯": `招数1：给它们一个明确的目标。🎯`,
+  "So how DO we use AI the right way? Five small tricks! ✨":
+    `那到底该怎么正确使用AI？五个小招数！✨`,
+  "Trick 2: give them a clear goal. 🎯":
+    `招数2：给它们一个明确的目标。🎯`,
+  "Trick 3: be their memory. 📝": `招数3：当它们的记忆。📝`,
+  "New chat! Hi, I'm an AI assistant! 😊": `新聊天！嗨，我是AI助手！😊`,
+  "Falafel, no beans. Got it! ✔": `法拉费，不要豆子。收到！✔`,
+  "Every new chat starts from zero. <em>You</em> bring back what matters. 📝": `每个新聊天都从零开始。重要的事，得靠<em>你</em>带回来。📝`,
   "Team lunch! Falafel? 🥙": `团建午餐！法拉费？🥙`,
   "Round, like planets! 🪐": `圆的，像星球一样！🪐`,
   "OFF ROUTE!": `偏离路线！`,
   "…oops! Back to lunch! 🎯": `……哎呀！回到午餐！🎯`,
   "With a goal, they notice when they drift. (Unlike the boat! ⛵)": `有了目标，它们就能发现自己跑偏了。（不像那条小船！⛵）`,
-  "Trick 2: give one of them a different job. 🧐": `招数2：给其中一个分配不同的活儿。🧐`,
+  "Trick 1: let one of them say “no”. 🧐":
+    `招数1：让其中一个敢说“不”。🧐`,
   "EXTRA beans, please! 🫘": `请多加豆子！🫘`,
   "<span class=\"hl\">Great qu—</span>": `<span class="hl">问得—</span>`,
   "…NO! No beans! 🙅": `……不行！不要豆子！🙅`,
   "A… “no”?! 😲": `一句……“不”？！😲`,
   "Good catch! Thanks! 🙏": `抓得好！谢啦！🙏`,
   "A real “no” catches mistakes. (Remember Feb 30? 📅)": `一句真正的“不”才抓得住错误。（还记得2月30日吗？📅）`,
-  "Trick 3: keep a human in the loop. 🙋": `招数3：让人类留在回路里。🙋`,
+  "Trick 4: bring them new info. 🙋":
+    `招数4：给它们带来新信息。🙋`,
   "Heads up: Sam is vegan! 🌱": `提醒一下：Sam是纯素食者！🌱`,
   "Ooh, new info! ✨": `哦，新信息！✨`,
   "Checked: it's vegan! ✅": `查过了：是纯素的！✅`,
   "Perfect! Order it. 👍": `完美！下单。👍`,
   "Humans bring fresh, real info that no bot can guess. ✨": `人类带来机器人猜不到的、新鲜真实的信息。✨`,
-  "Trick 4: a stop rule. Job done? Chat done. ✋": `招数4：设个停止规则。活儿干完？聊天结束。✋`,
+  "Trick 5: a stop rule. Job done? Chat done. ✋":
+    `招数5：设个停止规则。活儿干完？聊天结束。✋`,
   "Lunch ordered! 🥙✅": `午餐订好了！🥙✅`,
   "Job done! Thank you! 😊": `搞定！谢谢！😊`,
   "No, thank YOU! 😊": `不，是我谢谢你！😊`,
@@ -203,8 +215,10 @@ I18n.add({
   "Lunch is served! 🥙": `开饭啦！🥙`,
   "Falafel! 🥙": `法拉费！🥙`,
   "No beans! ✅": `没有豆子！✅`,
-  "Two AIs alone: they echo, drift and turn to mush. 🌀": `两个AI单独相处：回音、跑偏、最后糊成一团。🌀`,
-  "Add a goal, a checker, a human and a stop… lunch! 🥙": `加上目标、检查员、人类和停止规则……就有午饭吃！🥙`,
+  "Two AIs alone: they agree, drift, forget and turn to mush. 🌀":
+    `两个AI单独相处：互相附和、跑偏、失忆，最后糊成一团。🌀`,
+  "Add a “no”, a goal, memory, new info and a stop… lunch! 🥙":
+    `加上一句“不”、一个目标、记忆、新信息和一个停止……就有午饭吃！🥙`,
   "Team photo! Everybody squeeze in! 📸": `合影啦！大家挤一挤！📸`,
   "Say cheese! 🧀": `茄子！🧀`,
   "besties 4ever ♥ (+1 human, +1 goose)": `铁铁 4ever ♥（+1位人类，+1只鹅）`,
